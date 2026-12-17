@@ -22,7 +22,7 @@ On this laptop the hostname is `eclipse`, so `./install.sh` selects Sway and the
 
 Log out, then choose Sway or i3. Super+Return opens Terminator. Super+D opens Rofi.
 
-At login, Terminator opens on workspace 1, Brave on 2, VSCodium on 3, and KeePassXC, Proton Pass, and Proton Authenticator on 10. Brave is the default browser. Chromium stays installed and opens on workspace 2 when you start it. A program that is not installed is skipped. The session stays on workspace 1.
+At login, Terminator opens on workspace 1 with Joplin stacked behind it, Brave opens on workspace 2 with Slack stacked behind it, VSCodium opens on 3, and KeePassXC, Proton Pass, and Proton Authenticator open on 10. Brave is the default browser. Chromium stays installed and opens on workspace 2 when you start it. A program that is not installed is skipped. The session stays on workspace 1.
 
 A new machine gets GDM. Debian installs GNOME Shell with it. The login default is Sway, or i3 when that is the session you installed, so the gear does not open the GNOME overview. `./install.sh --dm lightdm` is the login screen without GNOME. A login screen that is already installed stays as it is unless you pass `--dm`.
 

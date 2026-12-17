@@ -117,17 +117,140 @@ if [[ -f $extra ]]; then
     done < "$extra"
 fi
 
-# Workspace 1 Terminator, 2 Brave, 3 VSCodium, 10 the password apps.
-# Chromium is installed and also lands on workspace 2, but it does not start at login.
+# Workspace 1 is one Terminator, with Joplin stacked behind it.
+# Workspace 2 is Brave, with Slack stacked behind it. 3 is VSCodium,
+# 10 the password apps. Chromium is installed and also lands on workspace 2,
+# but it does not start at login. The stacks are applied by
+# layout_login_windows once the windows exist.
 # The assign rules live in config.d/30-workspaces.conf.
 open_app() {
     command -v "$1" >/dev/null || return 0
     run_bg "$@"
 }
 open_app terminator
+if [[ -x $HOME/.joplin/joplin.sh ]]; then
+    run_bg "$HOME/.joplin/joplin.sh"
+fi
 open_app brave-browser
 open_app codium
 open_app keepassxc
 open_app proton-pass
 open_app proton-authenticator
+
+# Brave, Slack, and Joplin map late, and they sometimes destroy that first
+# window and open another. One early pass leaves the new window in the
+# default side-by-side split. This watches for about two minutes and puts
+# the stack back when that happens, then stops so later windows are left alone.
+layout_login_windows() {
+    (
+        trap '' HUP
+        local log="${XDG_RUNTIME_DIR:-/tmp}/sway-layout.log"
+        local i focus_ws pw_done=0 stable=0 state ws1 ws2 pw
+        local behind_class behind_app front_app front_class scratch dest class app cmd
+        echo "started" > "$log"
+
+        focused_name() {
+            swaymsg -t get_workspaces | jq -r 'first(.[] | select(.focused) | .name)'
+        }
+        move_to() {
+            dest="$1" class="$2" app="$3"
+            [[ -n $class ]] && swaymsg "[class=\"$class\"] move container to workspace $dest" >/dev/null
+            [[ -n $app ]] && swaymsg "[app_id=\"$app\"] move container to workspace $dest" >/dev/null
+        }
+        # behind is moved first so it sits under the front window.
+        stack_pair() {
+            local ws="$1"
+            behind_class="$2" behind_app="$3" front_app="$4" front_class="$5" scratch="$6"
+            focus_ws=$(focused_name)
+            move_to "$scratch" "$behind_class" "$behind_app"
+            move_to "$scratch" "$front_class" "$front_app"
+            move_to "$ws" "$behind_class" "$behind_app"
+            move_to "$ws" "$front_class" "$front_app"
+            cmd=""
+            [[ -n $front_app ]] && cmd+="[app_id=\"$front_app\"] focus; "
+            [[ -n $front_class ]] && cmd+="[class=\"$front_class\"] focus; "
+            swaymsg "${cmd}focus parent; layout stacking; ${cmd}" >/dev/null
+            [[ -n $focus_ws ]] && swaymsg "workspace $focus_ws" >/dev/null
+        }
+        layout_passwords() {
+            focus_ws=$(focused_name)
+            for app in org.keepassxc.KeePassXC proton-pass proton-authenticator; do
+                swaymsg "[app_id=\"$app\"] move container to workspace pw-layout" >/dev/null
+            done
+            for app in org.keepassxc.KeePassXC proton-pass proton-authenticator; do
+                swaymsg "[app_id=\"$app\"] move container to workspace 10" >/dev/null
+            done
+            swaymsg '[app_id="proton-authenticator"] move down' >/dev/null
+            if [[ -n $focus_ws && $focus_ws != 10 ]]; then
+                swaymsg "workspace $focus_ws" >/dev/null
+            fi
+        }
+
+        for i in $(seq 1 60); do
+            state=$(swaymsg -t get_tree | jq -r '
+                def term: .app_id? == "terminator" or (.window_properties.class? == "Terminator");
+                def joplin: .app_id? == "Joplin" or .app_id? == "joplin" or (.window_properties.class? == "Joplin");
+                def slack: .app_id? == "slack" or (.window_properties.class? == "Slack");
+                def brave: .app_id? == "brave-browser" or (.window_properties.class? == "Brave-browser");
+                def stack_state($n; front; back):
+                    if ([.. | objects | select(.type? == "workspace" and .name? == $n) | .. | objects | select(front)] | length) == 0
+                       or ([.. | objects | select(.type? == "workspace" and .name? == $n) | .. | objects | select(back)] | length) == 0
+                    then "wait"
+                    else
+                        (first(.. | objects | select(.type? == "workspace" and .name? == $n))) as $w
+                        | if $w.layout != "stacked" then "split"
+                          elif ([$w.nodes[]? | select(.id == $w.focus[0]) | select(front)] | length) > 0 then "ok"
+                          else "front"
+                          end
+                    end;
+                def pw:
+                    [.. | objects | select(
+                        .app_id? == "org.keepassxc.KeePassXC"
+                        or .app_id? == "proton-pass"
+                        or .app_id? == "proton-authenticator"
+                    ) | .app_id] | unique | length;
+                [
+                    stack_state("1"; term; joplin),
+                    stack_state("2"; brave; slack),
+                    (if pw == 3 then "ready" else "wait" end)
+                ] | @tsv
+            ')
+            IFS=$'\t' read -r ws1 ws2 pw <<< "$state"
+            if [[ $pw_done == 0 && $pw == ready ]]; then
+                layout_passwords
+                pw_done=1
+                stable=0
+                echo "password layout" >> "$log"
+            fi
+            # "front" means the stack exists but the wrong window is visible.
+            # Correct that only while the apps are still opening. After that,
+            # only a side-by-side split is put back, so looking at Joplin or
+            # Slack is left alone.
+            if [[ $ws1 == split || ( $ws1 == front && $i -le 10 ) ]]; then
+                stack_pair 1 Joplin "" terminator "" layout-ws1
+                stable=0
+                echo "workspace 1 $ws1" >> "$log"
+            fi
+            if [[ $ws2 == split || ( $ws2 == front && $i -le 10 ) ]]; then
+                stack_pair 2 "" slack brave-browser "" layout-ws2
+                stable=0
+                echo "workspace 2 $ws2" >> "$log"
+            fi
+            if [[ $pw_done == 1 && $ws1 != split && $ws1 != wait && $ws2 != split && $ws2 != wait ]]; then
+                stable=$((stable + 1))
+                # Stay correct for a while, so a window that gets replaced
+                # a few seconds later is stacked too.
+                if [[ $stable -ge 8 && $i -ge 30 ]]; then
+                    echo "stable at $i" >> "$log"
+                    break
+                fi
+            else
+                stable=0
+            fi
+            sleep 2
+        done
+        echo "stopped at $i ws1=$ws1 ws2=$ws2 pw_done=$pw_done" >> "$log"
+    ) &
+}
+layout_login_windows
 

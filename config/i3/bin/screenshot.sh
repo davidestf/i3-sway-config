@@ -1,12 +1,26 @@
 #!/bin/bash
 
-# Full screenshot
-if [ "$1" == "full" ]; then
-    gnome-screenshot -f ~/Pictures/screenshots/%Y-%m-%d_%H-%M-%S_full.png
-# Current window
-elif [ "$1" == "current" ]; then
-    gnome-screenshot -w -f ~/Pictures/screenshots/%Y-%m-%d_%H-%M-%S_window.png
-# Selection
-else
-    gnome-screenshot -a -f ~/Pictures/screenshots/%Y-%m-%d_%H-%M-%S_selection.png
+mkdir -p "$HOME/Pictures/screenshots"
+stamp="$(date +%Y-%m-%d_%H-%M-%S)"
+
+case "$1" in
+    full)
+        file="$HOME/Pictures/screenshots/${stamp}_full.png"
+        gnome-screenshot -f "$file"
+        ;;
+    current)
+        file="$HOME/Pictures/screenshots/${stamp}_window.png"
+        gnome-screenshot -w -f "$file"
+        ;;
+    *)
+        file="$HOME/Pictures/screenshots/${stamp}_selection.png"
+        gnome-screenshot -a -f "$file"
+        ;;
+esac
+
+if [[ -f $file ]] && command -v xclip >/dev/null; then
+    xclip -selection clipboard -t image/png -i "$file"
+fi
+if [[ -f $file ]] && command -v notify-send >/dev/null; then
+    notify-send "Screenshot" "$file"
 fi

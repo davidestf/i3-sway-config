@@ -46,7 +46,10 @@ element {
     text-color: @nord4;
 }
 
-element selected {
+element selected,
+element selected.normal,
+element selected.active,
+element selected.urgent {
     text-color: @nord0;
     background-color: @nord8;
 }

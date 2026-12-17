@@ -1,17 +1,27 @@
 #!/bin/bash
 
-# Define the options
-options=("⭮ Cancel" "⏻ Shutdown" "⭘ Reboot" "⏾ Hibernate" "⏿ Suspend" "⇠ Logout" "🔒 Lock")
+# The laptop menu. Hibernate stays in the list. The glyphs are the ones
+# on eclipse. Wofi reads the prompt from power.conf.
+options=(
+    "⭮ Cancel"
+    "⏻ Shutdown"
+    "⭘ Reboot"
+    "⏾ Hibernate"
+    "⏿ Suspend"
+    "⇠ Logout"
+    "🔒 Lock"
 
-if [ -z "$1" ]; then
-    # Show wofi menu with all options
+)
+
+if [[ -z ${1:-} ]]; then
     selected=$(printf '%s\n' "${options[@]}" | wofi \
+        --conf ~/.config/wofi/power.conf \
+        --style ~/.config/wofi/power.css \
         --dmenu \
         --cache-file /dev/null \
         --prompt "Power Menu" \
         --width 200 \
-        --height 300 \
-        --style ~/.config/wofi/power.css \
+        --height 340 \
         --hide-scroll \
         --insensitive \
         --define "matching=fuzzy")
@@ -19,30 +29,33 @@ else
     selected="$1"
 fi
 
-# Convert selection to lowercase and remove icons for case matching
-choice=$(echo "$selected" | sed 's/^[^ ]* //')
+choice=$(printf '%s' "$selected" | sed 's/^[^ ]* //' | tr '[:upper:]' '[:lower:]')
 
-case "${choice,,}" in
-    "cancel")
+case "$choice" in
+    cancel|"")
         exit 0
         ;;
-    "shutdown")
+    shutdown)
         systemctl poweroff
         ;;
-    "reboot")
+    reboot)
         systemctl reboot
         ;;
-    "hibernate")
+    hibernate)
         systemctl hibernate
         ;;
-    "suspend")
+    suspend)
         systemctl suspend
         ;;
-    "logout")
-        swaymsg exit
+    logout)
+        if [[ -n ${SWAYSOCK:-} ]]; then
+            swaymsg exit
+        else
+            i3-msg exit
+        fi
         ;;
-    "lock")
-        swaylock -f -i ~/.config/i3/tower-nord.png
+    lock)
+        "$HOME/.config/sway/bin/lock.sh"
         ;;
     *)
         exit 0

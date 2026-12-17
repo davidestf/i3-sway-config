@@ -5,22 +5,33 @@
   always_on_top = True
   sticky = True
   inactive_color_offset = 1.0
-  suppress_multiple_term_dialog = True
   always_split_with_profile = True
   case_sensitive = False
 [keybindings]
+  switch_to_tab_1 = <Primary>1
+  switch_to_tab_2 = <Primary>2
+  switch_to_tab_3 = <Primary>3
+  switch_to_tab_4 = <Primary>4
+  switch_to_tab_5 = <Primary>5
+  switch_to_tab_6 = <Primary>6
+  switch_to_tab_7 = <Primary>7
+  switch_to_tab_8 = <Primary>8
+  switch_to_tab_9 = <Primary>9
 [profiles]
   [[default]]
     icon_bell = False
     background_color = "#121212"
+    background_darkness = 0.82
+    background_type = transparent
     cursor_fg_color = "#ffffff"
-    cursor_bg_color = "#000000"
-    font = Monospace 11
-    foreground_color = "#839496"
+    cursor_bg_color = "#1a1a1a"
+    font = Monospace 14
+    foreground_color = "#c0bfbc"
     scroll_on_keystroke = False
     scrollback_infinite = True
-    palette = "#282828:#e66100:#8ae234:#848e54:#729fcf:#b16286:#689d6a:#a89984:#928374:#e66100:#b8bb26:#fabd2f:#83a598:#d3869b:#8ec07c:#ebdbb2"
+    palette = "#121212:#e66100:#8ae234:#848e54:#729fcf:#b16286:#4b8da5:#a89984:#77767b:#e66100:#bea30f:#fabd2f:#4b8da5:#d3869b:#4b8da5:#ebdbb2"
     custom_command = zsh
+    use_system_font = False
     bold_is_bright = True
     copy_on_selection = True
     title_transmit_fg_color = "#3d3846"
@@ -51,11 +62,22 @@
     title_transmit_bg_color = "#ffa348"
     title_receive_bg_color = "#62a0ea"
   [[New Profile 2 2]]
-    background_color = "#ffffff"
-    foreground_color = "#000000"
-    title_transmit_fg_color = "#241f31"
-    title_transmit_bg_color = "#bf803f"
-    title_receive_fg_color = "#241f31"
+    allow_bold = False
+    background_color = "#1a1a1a"
+    background_darkness = 0.98
+    background_type = transparent
+    cursor_fg_color = "#ffffff"
+    cursor_bg_color = "#1a1a1a"
+    font = Monospace 14
+    foreground_color = "#c0bfbc"
+    scroll_on_keystroke = False
+    scrollback_infinite = True
+    show_titlebar = False
+    palette = "#1a1a1a:#cc0000:#527e47:#c4a000:#4b8da5:#75507b:#06989a:#d3d7cf:#77767b:#ef2929:#8ae234:#fce94f:#729fcf:#ad7fa8:#34e2e2:#eeeeec"
+    use_system_font = False
+    use_custom_command = True
+    custom_command = zsh
+    copy_on_selection = True
   [[default 2]]
     visible_bell = True
     background_color = "#18181b"
@@ -76,7 +98,7 @@
   [[default]]
     [[[child1]]]
       parent = window0
-      profile = default 2
+      profile = New Profile 2 2
       type = Terminal
     [[[window0]]]
       parent = ""

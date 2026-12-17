@@ -1,4 +1,7 @@
 [Default Applications]
-inode/directory=org.gnome.Nautilus.desktop
+inode/directory=thunar.desktop
 application/pdf=org.gnome.Evince.desktop
-text/plain=code.desktop
+text/plain=com.visualstudio.CodeOSS.desktop
+text/html=brave-browser.desktop
+x-scheme-handler/http=brave-browser.desktop
+x-scheme-handler/https=brave-browser.desktop

@@ -1,7 +1,7 @@
 # Sway config adapted from i3 configuration
 
-exec export WLR_DRM_NO_ATOMIC=1
-exec export GDK_DPI_SCALE=1.1
+#exec export WLR_DRM_NO_ATOMIC=1
+#exec export GDK_DPI_SCALE=1.2
 
 # Set mod key (Mod4 = Super/Windows key)
 set $mod Mod4
@@ -48,13 +48,12 @@ for_window [title="termfloat"] floating enable
 for_window [title="termfloat"] resize set 1000px 600px
 
 
+#Windows Apps
+for_window [app_id="copyq"] floating enable, sticky enable, resize set height 600px width 550px, move position cursor, move down 330
+
 # Kill focused window
 bindsym $mod+Shift+q kill
 
-# Start application launcher (replacing rofi with wofi)
-#set $menu wofi --show drun -i | xargs swaymsg exec --
-#bindsym $mod+d exec $menu
-#bindsym $mod+space exec $menu
 
 # Change focus
 bindsym $mod+j focus left
@@ -176,25 +175,31 @@ bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 bindsym XF86AudioMicMute exec ~/.config/sway/bin/mic-toggle.sh
 
 
-# Make sure the backlight directory is accessible
-exec_always chown -R $USER:$USER /sys/class/backlight/*
 # Brightness controls (using light instead of custom script)
 #bindsym XF86MonBrightnessUp exec light -A 5
 #bindsym XF86MonBrightnessDown exec light -U 5
 bindsym XF86MonBrightnessDown exec brightnessctl set 2%-
 bindsym XF86MonBrightnessUp exec brightnessctl set 2%+
 
-# Screenshots (using grim and slurp instead of custom script)
-#bindsym Print exec grim ~/Pictures/screenshots/$(date +"%Y-%m-%d-%H%M%S").png
-bindsym $mod+Print exec grim -g "$(slurp)" ~/Pictures/screenshots/$(date +"%Y-%m-%d-%H%M%S").png
-bindsym Print       exec ~/.config/sway/bin/screenshot.sh region
-bindsym Shift+Print       exec ~/.config/sway/bin/screenshot.sh window
-#bindsym Ctrl+Print        exec ~/.config/sway/bin/screenshot.sh output
-#bindsym Ctrl+Shift+Print  exec ~/.config/sway/bin/screenshot.sh all
+# Screenshots. Print annotates a region. Shift+Print saves every screen.
+# Super+Print saves a region. Ctrl+Print saves the focused screen.
+bindsym Print exec ~/.config/sway/bin/screenshot.sh region
+bindsym Shift+Print exec ~/.config/sway/bin/screenshot.sh all
+bindsym $mod+Print exec ~/.config/sway/bin/screenshot.sh save-region
+bindsym Ctrl+Print exec ~/.config/sway/bin/screenshot.sh output
+# Super+Alt+r starts a recording of a selected area, and stops it.
+bindsym $mod+Alt+r exec ~/.config/sway/bin/record.sh
+
+
+#copyq
+bindsym $mod+Shift+v exec copyq toggle
 
 # Status bar (using waybar instead of polybar)
 bar {
     swaybar_command waybar
+    colors {
+        background #3B4252
+    }
 }
 
 # Gaps configuration
@@ -219,32 +224,39 @@ for_window [app_id=".*"] gaps inner 0
 smart_borders off
 
 # GTK Theme settings
-exec {
-    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-    gsettings set org.gnome.desktop.interface icon-theme 'Adwaita'
-}
+#exec {
+#    gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+#    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+#    gsettings set org.gnome.desktop.interface icon-theme 'Adwaita'
+#}
 
 # Set wallpaper
-output * bg ~/.config/sway/wallpaper-debian.png fill
-
-# Include system configs
-include /etc/sway/config.d/*
+#output * bg ~/.config/sway/wallpapers/purple-pixel-sunrise.jpg fill
+output * bg ~/.config/sway/wallpapers/gruvy-night.jpg fill
 
 
-# Input configuration
-input type:keyboard {
-    xkb_layout "gb"
-    xkb_options "grp:win_space_toggle"
-    repeat_delay 300
-    repeat_rate 50
-}
+# Per-computer files written by install.sh:
+#   config.d/10-outputs.conf   screen names, scale, position
+#   config.d/20-input.conf     keyboard layout
+include ~/.config/sway/config.d/*.conf
 
 
 # Run rofi
-bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/nord.rasi
+#bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/nord.rasi -m -1
+#bindsym $mod+d exec swaymsg 'exec rofi -show drun -theme ~/.config/rofi/nord.rasi -m DP-1'
+bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/nord.rasi -m "$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')"
 #exec_always --no-startup-id rofi -show drun -theme ~/.config/rofi/nord.rasi
 
+
+# Start application launcher (replacing rofi with wofi)
+#set $menu wofi -show run
+#bindsym $mod+d exec wofi -show drun -theme ~/.config/rofi/nord.rasi 
+
+
+
+
+# Run Diodon (clipboard manager)
+#bindsym $mod+Shift+m exec --no-startup-id diodon
 
 # reload the configuration file
 #bindsym $mod+Shift+c reload
@@ -257,31 +269,16 @@ bindsym $mod+Shift+r restart
 # Put this in your ~/.config/sway/config
 
 
-# Define your outputs
-output eDP-1 {
-# Internal display (scaled 1.25)
-    scale 1.20
-    resolution 1920x1200
-    position 0,1440
-}
-
-output DP-5 {
-# Internal display (scaled 1)
-    scale 1
-    resolution 2560x1440
-    position 0,0
-}
-
-exec ~/.config/sway/bin/screen_setup.sh
-
-
-
-
-
-
-# Night Light / Color temperature
-#exec gammastep -c ~/.config/gammastep/config.ini
+# Night light starts with the session. Super+Shift+n toggles it.
 bindsym $mod+Shift+n exec ~/.config/sway/bin/toggle-gammastep.sh
+# Notification history. Super+n opens it. The bell in Waybar does the same.
+bindsym $mod+n exec swaync-client -t -sw
+# Lock now. The 3-minute idle lock stays.
+bindsym $mod+Escape exec ~/.config/sway/bin/lock.sh
+# Jump to a window by name.
+bindsym $mod+Tab exec rofi -show window -theme ~/.config/rofi/nord.rasi
+# Back to the previous workspace.
+bindsym $mod+grave workspace back_and_forth
 
 
 
@@ -295,15 +292,29 @@ bindsym button9 move left
 bindsym button8 move right
 
 
-#Applications startup
-exec --no-startup-id slack
-#exec --no-startup-id 
-exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-exec --no-startup-id libinput-gestures-setup start
+# Applications, notifications, night light, lock, and screen sharing.
+# Paths differ by Debian release and by laptop vs desktop.
+exec ~/.config/sway/bin/start-session.sh
 
-exec --no-startup-id nm-applet
-exec --no-startup-id xfce4-power-manager
-exec --no-startup-id diodon
+# Start SSH agent
+exec ssh-agent -D -a "$XDG_RUNTIME_DIR/ssh-agent.socket"
 
+### Clipboard Manager
+exec wl-paste -t text --watch clipman store --no-persist
+
+# Grayscale controls using custom script
+bindsym $mod+Shift+o exec ~/.config/sway/bin/toggle-monitor-grayscale.sh grayscale
+bindsym $mod+Shift+p exec ~/.config/sway/bin/toggle-monitor-grayscale.sh color
+#bindsym $mod+Shift+o exec ~/.config/sway/bin/sway-grayscale light
+#bindsym $mod+Shift+p exec ~/.config/sway/bin/sway-grayscale reset
+
+#
+#exec_always pkill kanshi; exec kanshi
+#output * color_matrix 0.5
+#exec_always wlsunset -S 80 
+
+
+# Start Sway theme
+exec_always ~/.config/sway/bin/set-sway-theme.sh
 
 

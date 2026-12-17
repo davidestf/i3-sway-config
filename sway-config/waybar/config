@@ -1,16 +1,14 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 24,
+    "height": 32,
     "spacing": 4,
     "margin-top": 0,
     "margin-bottom": 0,
 
-    "output": "eDP-1",
-
     "modules-left": ["sway/workspaces", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right": ["disk", "cpu", "custom/cputemp", "custom/gputemp", "memory", "network", "bluetooth", "custom/audio", "sway/language", "battery", "custom/power", "tray", "custom/notification"],
+    "modules-right": ["disk", "cpu", "custom/cputemp", "custom/gputemp", "memory", "network", "bluetooth", "pulseaudio", "sway/language", "battery", "custom/power", "tray", "custom/notification"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -36,6 +34,18 @@
         "tooltip": true
     },
 
+    "custom/gputemp": {
+        "exec": "~/.config/waybar/bin/gputemp.sh",
+        "exec-if": "~/.config/waybar/bin/gputemp.sh",
+        "interval": 5,
+        "format": "GPU {}",
+        "tooltip": false,
+        "states": {
+            "warning": 80,
+            "critical": 95
+        }
+    },
+
     "cpu": {
         "format": " CPU {usage}%",
         "interval": 2,
@@ -52,8 +62,8 @@
     },
 
     "network": {
-        "format-wifi": " {essid}",
-        "format-ethernet": " {ipaddr}",
+        "format-wifi": "  {essid}",
+        "format-ethernet": "  {ipaddr}",
         "format-disconnected": "⚠ Disconnected",
         "tooltip-format": "{ifname}: {ipaddr}",
         "on-click-right": "foot nmtui",
@@ -72,11 +82,18 @@
         "on-click": "blueman-manager"
     },
 
-    "custom/audio": {
-        "format": "{} ",
-        "exec": "wpctl get-volume @DEFAULT_AUDIO_SINK@ | sed 's/Volume: //'",
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-muted": "muted",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-icons": {
+            "headphone": "🎧",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 5,
         "on-click": "pavucontrol",
-        "interval": 1
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
     },
 
     "sway/language": {
@@ -143,7 +160,6 @@
       "on-click": "swaync-client -t -sw",
       "on-click-right": "swaync-client -d -sw",
       "escape": true,
-      "output": ["eDP-1"]
     },
 
     "custom/power": {

@@ -1,0 +1,3 @@
+# Extra programs for this computer. One command per line.
+# A missing program is skipped.
+# Slack is started from start-session.sh when the binary exists.

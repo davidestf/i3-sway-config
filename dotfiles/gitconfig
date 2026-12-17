@@ -1,0 +1,32 @@
+# Included from ~/.gitconfig. Identity and credential helpers stay in
+# ~/.gitconfig so this file can be replaced without touching secrets.
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor = vim
+	pager = less -FRX
+
+[pull]
+	rebase = false
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[diff]
+	colorMoved = default
+
+[alias]
+	st = status -sb
+	co = switch
+	br = branch
+	ci = commit
+	lg = log --oneline --graph --decorate -20
+	last = log -1 HEAD
+	unstage = restore --staged
+	amend = commit --amend --no-edit

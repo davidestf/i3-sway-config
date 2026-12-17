@@ -1,0 +1,16 @@
+# Syntax colors for the files Debian ships with nano.
+include "/usr/share/nano/*.nanorc"
+
+set linenumbers
+set autoindent
+set tabsize 4
+set tabstospaces
+set softwrap
+set atblanks
+set constantshow
+set minibar
+set indicator
+set casesensitive
+set zap
+set positionlog
+set historylog

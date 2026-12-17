@@ -1,2 +1,6 @@
 .DS_Store
 *~
+*.bak
+*.bak.*
+dotfiles/private-env
+machines/*/private

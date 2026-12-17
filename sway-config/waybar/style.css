@@ -2,14 +2,13 @@
     border: none;
     border-radius: 0;
     font-family: monospace;
-    font-size: 16px;
+    font-size: 15px;
     min-height: 0;
 }
 
-#window waybar {
-    background: #2E3440;
+window#waybar {
+    background: #3B4252;
     color: #D8DEE9;
-    border-bottom: 3px solid rgba(100, 114, 125, 0.5);
 }
 
 #workspaces button {
@@ -27,7 +26,7 @@
 }
 
 #custom-power {
-    color: #8fa4aa;
+    color: #b82a38;
     padding: 0 10px;
 }
 
@@ -73,7 +72,7 @@
 #backlight,
 #network,
 #bluetooth,
-#custom-audio,
+#pulseaudio,
 #custom-power,
 #sway-language {
     padding: 0 10px;
@@ -117,7 +116,7 @@
     color: #4C566A;
 }
 
-#custom-audio {
+#pulseaudio {
     color: #8fa4aa;
 }
 
@@ -128,7 +127,7 @@
 #disk,
 #network,
 #bluetooth,
-#custom-audio,
+#pulseaudio,
 
 #sway-language {
     border-right: 1px solid #4C566A;

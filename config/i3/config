@@ -163,7 +163,9 @@ exec --no-startup-id nitrogen --restore
 exec --no-startup-id nm-applet
 exec --no-startup-id xfce4-power-manager
 exec --no-startup-id dunst
-exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+bindsym $mod+n exec --no-startup-id dunstctl history-pop
+bindsym $mod+Shift+n exec --no-startup-id dunstctl close-all
+exec --no-startup-id ~/.config/i3/bin/start-polkit.sh
 exec --no-startup-id libinput-gestures-setup start
 
 exec_always --no-startup-id sh $HOME/.config/polybar/launch.sh
@@ -182,29 +184,45 @@ bindsym Shift+Ctrl+Left workspace prev
 
 
 
-# Full screenshot
+# Screenshots are saved and copied. Print is the whole screen.
+# Alt+Print is the window. Shift+Print is a selection.
 bindsym --release Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh full
-bindsym --release Ctrl+Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh full | xclip -selection clipboard -t image/png
-
-# Current window screenshot
 bindsym --release Mod1+Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh current
-bindsym --release Ctrl+Mod1+Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh current | xclip -selection clipboard -t image/png
-
-# Selection screenshot
 bindsym --release Shift+Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh
-bindsym --release Ctrl+Shift+Print exec --no-startup-id ~/.config/i3/bin/screenshot.sh | xclip -selection clipboard -t image/png
+# Peek is the X11 recorder. Sway uses wf-recorder instead.
+bindsym $mod+Alt+r exec --no-startup-id peek
+# Lock now. Super+Tab jumps to a window. Super+grave returns to the last workspace.
+bindsym $mod+Escape exec --no-startup-id ~/.config/i3/bin/i3lock.sh lock
+bindsym $mod+Tab exec --no-startup-id rofi -show window -theme ~/.config/rofi/nord.rasi
+bindsym $mod+grave workspace back_and_forth
 
 
 
-# Assign Workspaces: xprop
-#assign [class="Terminator"] $ws1
-#assign [class="Joplin"] $ws1
-#assign [class="Slack"] $ws2
-#assign [class="Chromium"] $ws2
-#assign [class="Codium"] $ws3
-#assign [class="Firefox"] $ws4
-#assign [class="Mainwindow.py"] $ws5 #PlayOnLinux
-#assign [class="Blender"] $ws6
+# Workspace 1 Terminator, 2 Brave, 3 VSCodium, 10 the password apps.
+# Chromium also lands on workspace 2 when opened. It does not start at login.
+assign [class="Terminator"] $ws1
+assign [class="Brave-browser"] $ws2
+assign [class="Chromium"] $ws2
+assign [class="VSCodium"] $ws3
+assign [class="KeePassXC"] $ws10
+assign [class="keepassxc"] $ws10
+assign [class="proton-pass"] $ws10
+assign [class="Proton Pass"] $ws10
+assign [class="proton-authenticator"] $ws10
+no_focus [class="Brave-browser"]
+no_focus [class="Chromium"]
+no_focus [class="VSCodium"]
+no_focus [class="KeePassXC"]
+no_focus [class="keepassxc"]
+no_focus [class="proton-pass"]
+no_focus [class="Proton Pass"]
+no_focus [class="proton-authenticator"]
+exec --no-startup-id sh -c 'command -v terminator >/dev/null && exec terminator'
+exec --no-startup-id sh -c 'command -v brave-browser >/dev/null && exec brave-browser'
+exec --no-startup-id sh -c 'command -v codium >/dev/null && exec codium'
+exec --no-startup-id sh -c 'command -v keepassxc >/dev/null && exec keepassxc'
+exec --no-startup-id sh -c 'command -v proton-pass >/dev/null && exec proton-pass'
+exec --no-startup-id sh -c 'command -v proton-authenticator >/dev/null && exec proton-authenticator'
 
 #Floating definition
 #xprop

@@ -1,13 +1,16 @@
 #!/bin/bash
-
-# Define displays
+# Old dock layout. It runs only when both of these output names are
+# connected. Any other machine keeps the layout X chose.
+# To pin a different computer, add machines/<hostname>/i3-screens.sh
+# and run ./install.sh i3 again.
 LAPTOP="eDP"
 EXTERNAL="DisplayPort-6"
 
-# Keep laptop screen where it is (primary at 0x0)
+connected=$(xrandr --query 2>/dev/null | awk '/ connected/{print $1}')
+if ! grep -qx "$LAPTOP" <<<"$connected" || ! grep -qx "$EXTERNAL" <<<"$connected"; then
+    echo "screen_setup: $LAPTOP and $EXTERNAL are not both connected. Leaving the layout alone."
+    exit 0
+fi
+
 xrandr --output "$LAPTOP" --primary --mode 1920x1200 --pos 0x0 \
        --output "$EXTERNAL" --mode 2560x1440 --pos 0x-1440
-
-# Debug output
-echo "Laptop screen: 1920x1200 at 0x0"
-echo "External monitor: 2560x1440 at 0x-1440"

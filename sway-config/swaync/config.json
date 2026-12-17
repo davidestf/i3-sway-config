@@ -2,7 +2,6 @@
   "$schema": "/etc/xdg/swaync/configSchema.json",
   "positionX": "right",
   "positionY": "top",
-  "output": "eDP-1"  // Add this line with your laptop screen name
   "layer": "overlay",
   "control-center-layer": "top",
   "layer-shell": true,
@@ -29,25 +28,9 @@
   "transition-time": 200,
   "hide-on-clear": false,
   "hide-on-action": true,
-  "script-fail-notify": true,
-  "scripts": {
-    "example-script": {
-      "exec": "echo 'Do something...'",
-      "urgency": "Normal"
-    },
-    "example-action-script": {
-      "exec": "echo 'Do something actionable!'",
-      "urgency": "Normal",
-      "run-on": "action"
-    }
-  },
-  "notification-visibility": {
-    "example-name": {
-      "state": "muted",
-      "urgency": "Low",
-      "app-name": "Spotify"
-    }
-  },
+  "script-fail-notify": false,
+  "scripts": {},
+  "notification-visibility": {},
   "widgets": [
     "inhibitors",
     "title",

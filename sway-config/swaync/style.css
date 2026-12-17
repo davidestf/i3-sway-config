@@ -1,31 +1,31 @@
 * {
   all: unset;
   font-size: 14px;
-  font-family: "Ubuntu Nerd Font";
+  font-family: "DejaVu Sans", sans-serif;
   transition: 200ms;
 }
 
 trough highlight {
-  background: #c6d0f5;
+  background: #d8dee9;
 }
 
 scale trough {
   margin: 0rem 1rem;
-  background-color: #414559;
+  background-color: #3b4252;
   min-height: 8px;
   min-width: 70px;
 }
 
 slider {
-  background-color: #8caaee;
+  background-color: #88c0d0;
 }
 
 .floating-notifications.background .notification-row .notification-background {
-  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px #414559;
+  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px #3b4252;
   border-radius: 12.6px;
   margin: 18px;
-  background-color: #303446;
-  color: #c6d0f5;
+  background-color: #2e3440;
+  color: #d8dee9;
   padding: 0;
 }
 
@@ -35,7 +35,7 @@ slider {
 }
 
 .floating-notifications.background .notification-row .notification-background .notification.critical {
-  box-shadow: inset 0 0 7px 0 #e78284;
+  box-shadow: inset 0 0 7px 0 #bf616a;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification .notification-content {
@@ -43,15 +43,15 @@ slider {
 }
 
 .floating-notifications.background .notification-row .notification-background .notification .notification-content .summary {
-  color: #c6d0f5;
+  color: #d8dee9;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification .notification-content .time {
-  color: #a5adce;
+  color: #e5e9f0;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification .notification-content .body {
-  color: #c6d0f5;
+  color: #d8dee9;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
@@ -60,81 +60,81 @@ slider {
 
 .floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action {
   border-radius: 7px;
-  color: #c6d0f5;
-  background-color: #414559;
-  box-shadow: inset 0 0 0 1px #51576d;
+  color: #d8dee9;
+  background-color: #3b4252;
+  box-shadow: inset 0 0 0 1px #4c566a;
   margin: 7px;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #414559;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #3b4252;
+  color: #d8dee9;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #85c1dc;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #81a1c1;
+  color: #d8dee9;
 }
 
 .floating-notifications.background .notification-row .notification-background .close-button {
   margin: 7px;
   padding: 2px;
   border-radius: 6.3px;
-  color: #303446;
-  background-color: #e78284;
+  color: #2e3440;
+  background-color: #bf616a;
 }
 
 .floating-notifications.background .notification-row .notification-background .close-button:hover {
-  background-color: #ea999c;
-  color: #303446;
+  background-color: #d08770;
+  color: #2e3440;
 }
 
 .floating-notifications.background .notification-row .notification-background .close-button:active {
-  background-color: #e78284;
-  color: #303446;
+  background-color: #bf616a;
+  color: #2e3440;
 }
 
 .control-center {
-  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px #414559;
+  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.8), inset 0 0 0 1px #3b4252;
   border-radius: 12.6px;
   margin: 18px;
-  background-color: #303446;
-  color: #c6d0f5;
+  background-color: #2e3440;
+  color: #d8dee9;
   padding: 14px;
 }
 
 .control-center .widget-title > label {
-  color: #c6d0f5;
+  color: #d8dee9;
   font-size: 1.3em;
 }
 
 .control-center .widget-title button {
   border-radius: 7px;
-  color: #c6d0f5;
-  background-color: #414559;
-  box-shadow: inset 0 0 0 1px #51576d;
+  color: #d8dee9;
+  background-color: #3b4252;
+  box-shadow: inset 0 0 0 1px #4c566a;
   padding: 8px;
 }
 
 .control-center .widget-title button:hover {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #626880;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #434c5e;
+  color: #d8dee9;
 }
 
 .control-center .widget-title button:active {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #85c1dc;
-  color: #303446;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #81a1c1;
+  color: #2e3440;
 }
 
 .control-center .notification-row .notification-background {
   border-radius: 7px;
-  color: #c6d0f5;
-  background-color: #414559;
-  box-shadow: inset 0 0 0 1px #51576d;
+  color: #d8dee9;
+  background-color: #3b4252;
+  box-shadow: inset 0 0 0 1px #4c566a;
   margin-top: 14px;
 }
 
@@ -144,7 +144,7 @@ slider {
 }
 
 .control-center .notification-row .notification-background .notification.critical {
-  box-shadow: inset 0 0 7px 0 #e78284;
+  box-shadow: inset 0 0 7px 0 #bf616a;
 }
 
 .control-center .notification-row .notification-background .notification .notification-content {
@@ -152,15 +152,15 @@ slider {
 }
 
 .control-center .notification-row .notification-background .notification .notification-content .summary {
-  color: #c6d0f5;
+  color: #d8dee9;
 }
 
 .control-center .notification-row .notification-background .notification .notification-content .time {
-  color: #a5adce;
+  color: #e5e9f0;
 }
 
 .control-center .notification-row .notification-background .notification .notification-content .body {
-  color: #c6d0f5;
+  color: #d8dee9;
 }
 
 .control-center .notification-row .notification-background .notification > *:last-child > * {
@@ -169,30 +169,30 @@ slider {
 
 .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action {
   border-radius: 7px;
-  color: #c6d0f5;
-  background-color: #232634;
-  box-shadow: inset 0 0 0 1px #51576d;
+  color: #d8dee9;
+  background-color: #2e3440;
+  box-shadow: inset 0 0 0 1px #4c566a;
   margin: 7px;
 }
 
 .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #414559;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #3b4252;
+  color: #d8dee9;
 }
 
 .control-center .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #85c1dc;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #81a1c1;
+  color: #d8dee9;
 }
 
 .control-center .notification-row .notification-background .close-button {
   margin: 7px;
   padding: 2px;
   border-radius: 6.3px;
-  color: #303446;
-  background-color: #ea999c;
+  color: #2e3440;
+  background-color: #d08770;
 }
 
 .close-button {
@@ -200,50 +200,50 @@ slider {
 }
 
 .control-center .notification-row .notification-background .close-button:hover {
-  background-color: #e78284;
-  color: #303446;
+  background-color: #bf616a;
+  color: #2e3440;
 }
 
 .control-center .notification-row .notification-background .close-button:active {
-  background-color: #e78284;
-  color: #303446;
+  background-color: #bf616a;
+  color: #2e3440;
 }
 
 .control-center .notification-row .notification-background:hover {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #838ba7;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #4c566a;
+  color: #d8dee9;
 }
 
 .control-center .notification-row .notification-background:active {
-  box-shadow: inset 0 0 0 1px #51576d;
-  background-color: #85c1dc;
-  color: #c6d0f5;
+  box-shadow: inset 0 0 0 1px #4c566a;
+  background-color: #81a1c1;
+  color: #d8dee9;
 }
 
 .notification.critical progress {
-  background-color: #e78284;
+  background-color: #bf616a;
 }
 
 .notification.low progress,
 .notification.normal progress {
-  background-color: #8caaee;
+  background-color: #88c0d0;
 }
 
 .control-center-dnd {
   margin-top: 5px;
   border-radius: 8px;
-  background: #414559;
-  border: 1px solid #51576d;
+  background: #3b4252;
+  border: 1px solid #4c566a;
   box-shadow: none;
 }
 
 .control-center-dnd:checked {
-  background: #414559;
+  background: #3b4252;
 }
 
 .control-center-dnd slider {
-  background: #51576d;
+  background: #4c566a;
   border-radius: 8px;
 }
 
@@ -255,23 +255,23 @@ slider {
 .widget-dnd > switch {
   font-size: initial;
   border-radius: 8px;
-  background: #414559;
-  border: 1px solid #51576d;
+  background: #3b4252;
+  border: 1px solid #4c566a;
   box-shadow: none;
 }
 
 .widget-dnd > switch:checked {
-  background: #414559;
+  background: #3b4252;
 }
 
 .widget-dnd > switch slider {
-  background: #51576d;
+  background: #4c566a;
   border-radius: 8px;
-  border: 1px solid #737994;
+  border: 1px solid #4c566a;
 }
 
 .widget-mpris .widget-mpris-player {
-  background: #414559;
+  background: #3b4252;
   padding: 7px;
 }
 
@@ -289,17 +289,17 @@ slider {
 }
 
 .widget-menubar > box > .menu-button-bar > :last-child {
-  color: #e78284;
+  color: #bf616a;
 }
 
 .power-buttons button:hover,
 .powermode-buttons button:hover,
 .screenshot-buttons button:hover {
-  background: #414559;
+  background: #3b4252;
 }
 
 .control-center .widget-label > label {
-  color: #c6d0f5;
+  color: #d8dee9;
   font-size: 2rem;
 }
 
@@ -317,20 +317,20 @@ slider {
 
 .widget-volume label {
   font-size: 1.5rem;
-  color: #85c1dc;
+  color: #81a1c1;
 }
 
 .widget-volume trough highlight {
-  background: #85c1dc;
+  background: #81a1c1;
 }
 
 .widget-backlight trough highlight {
-  background: #e5c890;
+  background: #ebcb8b;
 }
 
 .widget-backlight label {
   font-size: 1.5rem;
-  color: #e5c890;
+  color: #ebcb8b;
 }
 
 .widget-backlight .KB {

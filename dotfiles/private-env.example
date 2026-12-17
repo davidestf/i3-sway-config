@@ -1,0 +1,7 @@
+# Copy to ~/.config/private/env and fill in.
+# That path is outside this repo. Do not commit the filled-in file.
+#
+# export UPCLOUD_USERNAME=
+# export UPCLOUD_PASSWORD=
+# export PKR_VAR_UPCLOUD_USERNAME="$UPCLOUD_USERNAME"
+# export PKR_VAR_UPCLOUD_PASSWORD="$UPCLOUD_PASSWORD"

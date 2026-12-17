@@ -1,38 +1,42 @@
-#!/usr/bin/env sh
-# Take a screenshot on wayland with swaymsg, jq, grim, slurp, and swappy
-#
-# Make sure the script is executable (chmod +x ./screenshot.sh)
-#
-# If you don't use sway, replace `swaymsg` with whatever your window manager
-# gives you to query window information.
-#
-# Example sway configuration
-#
-# bindsym Print             exec ~/.local/bin/screenshot.sh region
-# bindsym Shift+Print       exec ~/.local/bin/screenshot.sh window
-# bindsym Ctrl+Print        exec ~/.local/bin/screenshot.sh output
-# bindsym Ctrl+Shift+Print  exec ~/.local/bin/screenshot.sh all
+#!/bin/bash
+# region: select an area and annotate in swappy
+# save-region: select an area, save it, and copy it
+# output: the focused screen
+# all: every screen
 
+mode="${1:-region}"
+dir="$HOME/Pictures/screenshots"
+mkdir -p "$dir"
+file="$dir/$(date +%Y-%m-%d-%H%M%S).png"
 
-# region|window|output|all
-mode="$1"
+finish() {
+    if [[ ! -f $file ]]; then
+        return 1
+    fi
+    if command -v wl-copy >/dev/null; then
+        wl-copy < "$file"
+    fi
+    command -v notify-send >/dev/null && notify-send "Screenshot" "$file"
+}
 
-case $mode in
-    "region")
-        grim -g "$(slurp)" - | swappy -f -
+case "$mode" in
+    region)
+        geom="$(slurp)" || exit 0
+        grim -g "$geom" - | swappy -f -
         ;;
-    "window")
-        grim -g "$(swaymsg -t get_tree | jq -j '.. | select(.type?) | select(.focused).rect | "\(.x),\(.y) \(.width)x\(.height)"')" - | swappy -f -
+    save-region)
+        geom="$(slurp)" || exit 0
+        grim -g "$geom" "$file" && finish
         ;;
-    "output")
-        grim -o $(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name') - | swappy -f -
+    output)
+        name="$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')"
+        grim -o "$name" "$file" && finish
         ;;
-    "all")
-        grim - | swappy -f -
+    all)
+        grim "$file" && finish
         ;;
     *)
-        echo >&2 "unsupported command \"$mode\""
-        echo >&2 "Usage:"
-        echo >&2 "screenshot.sh <region|window|output|all>"
+        echo "Usage: screenshot.sh region|save-region|output|all" >&2
         exit 1
+        ;;
 esac

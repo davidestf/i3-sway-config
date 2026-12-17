@@ -2,7 +2,12 @@
 
 case "$1" in
     lock)
-        i3lock -c 000000
+        img="$HOME/.config/sway/wallpapers/lock.png"
+        if [[ -f $img ]]; then
+            i3lock -i "$img" || i3lock -c 2E3440
+        else
+            i3lock -c 2E3440
+        fi
         ;;
     logout)
         i3-msg exit
